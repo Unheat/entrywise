@@ -9,8 +9,8 @@ import (
 	"context"
 	"time"
 
-	"github.com/google/uuid"
 	pgnum "github.com/entrywise/entrywise/internal/pgnum"
+	"github.com/google/uuid"
 )
 
 const createAccount = `-- name: CreateAccount :one

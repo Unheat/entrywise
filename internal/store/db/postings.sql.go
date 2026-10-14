@@ -9,9 +9,9 @@ import (
 	"context"
 	"time"
 
+	pgnum "github.com/entrywise/entrywise/internal/pgnum"
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgtype"
-	pgnum "github.com/entrywise/entrywise/internal/pgnum"
 )
 
 const getBalanceAsOf = `-- name: GetBalanceAsOf :one

@@ -9,11 +9,11 @@ import (
 	"github.com/jackc/pgx/v5"
 	"pgregory.net/rapid"
 
-	"github.com/google/uuid"
 	"github.com/entrywise/entrywise/internal/ledger"
 	"github.com/entrywise/entrywise/internal/pgnum"
 	"github.com/entrywise/entrywise/internal/store"
 	"github.com/entrywise/entrywise/internal/store/db"
+	"github.com/google/uuid"
 )
 
 var maxNumeric38 = new(big.Int).Sub(new(big.Int).Exp(big.NewInt(10), big.NewInt(38), nil), big.NewInt(1)) // 10^38 - 1

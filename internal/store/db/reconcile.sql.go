@@ -8,8 +8,8 @@ package db
 import (
 	"context"
 
-	"github.com/google/uuid"
 	pgnum "github.com/entrywise/entrywise/internal/pgnum"
+	"github.com/google/uuid"
 )
 
 const countAccounts = `-- name: CountAccounts :one
