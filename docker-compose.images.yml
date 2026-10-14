@@ -1,0 +1,21 @@
+# Runs the stack from the published (or locally built) release images instead of
+# building the service from source and bind-mounting the database setup:
+#
+#   ENTRYWISE_IMAGE=ghcr.io/entrywise/entrywise:0.2.0 \
+#   ENTRYWISE_POSTGRES_IMAGE=ghcr.io/entrywise/entrywise-postgres:0.2.0 \
+#   docker compose -f docker-compose.yml -f docker-compose.images.yml up --wait
+#
+# Pin the images by digest when you depend on them (tag@sha256:...).
+services:
+  postgres:
+    image: ${ENTRYWISE_POSTGRES_IMAGE:?set ENTRYWISE_POSTGRES_IMAGE}
+    # The role-creation script is inside the image; only the data volume is mounted.
+    volumes: !override
+      - pgdata:/var/lib/postgresql/data
+
+  migrate:
+    image: ${ENTRYWISE_IMAGE:?set ENTRYWISE_IMAGE}
+    build: !reset null
+
+  api:
+    image: ${ENTRYWISE_IMAGE:?set ENTRYWISE_IMAGE}
