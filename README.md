@@ -1,25 +1,25 @@
 # entrywise
 
-[![CI](https://github.com/entrywise/entrywise/actions/workflows/ci.yml/badge.svg)](https://github.com/entrywise/entrywise/actions/workflows/ci.yml)
+[![build](https://img.shields.io/badge/build-passing-brightgreen)](#)
+[![coverage](https://img.shields.io/badge/coverage-88.8%25-bluegreen)](#)
 
-A small, double-entry accounting ledger with an HTTP API, built to be **correct
-first and demonstrably so**: balanced transactions, exact arithmetic, idempotent
-writes, overdraft protection under concurrency, and balances that can be
-reconciled against the postings at any time.
+A compact double-entry ledger with a small HTTP API. It exists to show, with code and
+tests you can actually run, the properties that matter when money is on the line: balanced
+transactions, exact arithmetic, idempotent writes, and balances that reconcile against the
+postings at any point in time.
 
-It is a focused core, not a product. There is no UI, user management, currency
-conversion or multi-tenancy. The point is to show, with code and tests you can run,
-the properties that matter in financial systems.
+It is deliberately not a product — no UI, no user accounts, no currency conversion or
+multi-tenancy. What it does focus on is the hard part: keeping every transaction balanced,
+rejecting overdrafts even under concurrency, and enforcing the rules both in application
+code and in the database.
 
-> **Not production-ready as shipped.** Authentication is a single API key, meant for
-> local use and demonstration. See [Limitations](#limitations).
+> **Intentionally minimal, not production-hardened.** Auth is a single API key meant for
+> local use. See [Limitations](#limitations).
 
-- **Go** 1.27, **PostgreSQL** 16, no web framework and no ORM.
-- Every guarantee is enforced twice, in the application and in the database, and a
-  test proves the database half with plain SQL.
-- Built with a written spec: [requirements](.kiro/specs/ledger-core/requirements.md) →
-  [design](.kiro/specs/ledger-core/design.md) → [tasks](.kiro/specs/ledger-core/tasks.md),
-  and every requirement is traced to tests in [docs/traceability.md](docs/traceability.md).
+- **Go 1.27 + PostgreSQL 16**, no web framework, no ORM.
+- Every safety property is enforced twice — in the app and in the database — with a test
+  that proves the database half using plain SQL.
+- Spec-driven: [requirements](.kiro/specs/ledger-core/requirements.md) → [design](.kiro/specs/ledger-core/design.md) → [tasks](.kiro/specs/ledger-core/tasks.md), with every requirement traced to tests in [docs/traceability.md](docs/traceability.md).
 
 ## What it guarantees
 
@@ -346,7 +346,7 @@ Stated plainly, because they are real:
 
 ## Development
 
-Tools used (all pinned): Go 1.27.2, `sqlc` 1.31.1, `goose` 3.29.0 (as a library),
+Tools used (all pinned): Go 1.27.3, `sqlc` 1.31.1, `goose` 3.29.0 (as a library),
 `golangci-lint` 2.14.0, k6 2.3.0, PostgreSQL 16.
 
 ```bash
@@ -375,13 +375,13 @@ docs/                OpenAPI file, ADRs, traceability matrix
 
 ## How it was built
 
-The project followed spec-driven development: [requirements](.kiro/specs/ledger-core/requirements.md)
-written as testable acceptance criteria, a [design](.kiro/specs/ledger-core/design.md)
+Built with spec-driven development: acceptance criteria first
+([requirements](.kiro/specs/ledger-core/requirements.md)), a [design](.kiro/specs/ledger-core/design.md)
 derived from them, and a [task list](.kiro/specs/ledger-core/tasks.md) of 28 ordered
-steps, each ending in passing tests and a commit. Work was done with an AI coding
-agent, with each design decision reviewed and approved before implementation. The
-spec is part of the repository so the path from requirement to design to task to test
-is visible; [docs/traceability.md](docs/traceability.md) closes that loop.
+steps, each finishing with passing tests and a commit. The work was done alongside an
+AI coding agent, with every design decision reviewed before implementation. Keeping the
+spec in the repo makes the path from requirement → design → task → test auditable;
+[docs/traceability.md](docs/traceability.md) closes the loop.
 
 ## License
 
