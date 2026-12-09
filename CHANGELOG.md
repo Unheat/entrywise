@@ -2,6 +2,22 @@
 
 Versions follow [Semantic Versioning](https://semver.org). Published versions are never changed.
 
+## 0.2.2
+
+### Security
+
+- Go 1.27.4 (was 1.27.3) in `go.mod` and in the build image, for GO-2026-6859, an HTTP/1 server
+  crash caused by a `MaxBytesReader` header race in `net/http` that `govulncheck` reported against
+  1.27.3. The API server reads every request body through `MaxBytesReader`, so it was affected.
+- `github.com/klauspost/compress` v1.20.2 (was v1.20.1), for GO-2026-6865, a panic on two-block
+  frames. The call path comes in through the test containers, not the service binary, but the CI
+  scan fails on it either way.
+
+### Compatibility
+
+The API, the migrations and the application code are those of 0.2.0 and 0.2.1. Only the compiler
+version in the build image and one indirect dependency change.
+
 ## 0.2.1
 
 ### Fixed
