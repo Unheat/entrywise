@@ -6,9 +6,16 @@ Versions follow [Semantic Versioning](https://semver.org). Published versions ar
 
 ### Security
 
-- Go 1.27.4 (was 1.27.3) in `go.mod` and in the build image, for GO-2026-6859, an HTTP/1 server
-  crash caused by a `MaxBytesReader` header race in `net/http` that `govulncheck` reported against
-  1.27.3. The API server reads every request body through `MaxBytesReader`, so it was affected.
+- Go 1.27.5 (was 1.27.3) in `go.mod` and in the build image. 1.27.4 fixes GO-2026-6859, an HTTP/1
+  server crash caused by a `MaxBytesReader` header race in `net/http`; the API server reads every
+  request body through `MaxBytesReader`, so it was affected. 1.27.5 fixes six standard-library
+  vulnerabilities that `govulncheck` reported against 1.27.4: GO-2026-7052 (excessive CPU in
+  `ReverseProxy` trailer forwarding), GO-2026-7051 (excessive CPU in IDNA processing), GO-2026-7049
+  (an HTTPS proxy HTTP/2 connection pooled under the target authority), GO-2026-7039 (small
+  multipart field names pinning large `Content-Disposition` headers), GO-2026-7038 (excessive
+  memory from unused JSON decoding errors) and GO-2026-7037 (excessive allocations in media type
+  parsing). The service binary is on the scan paths for all but GO-2026-7039 and GO-2026-7037,
+  which are reached only through the OpenAPI contract checks in the tests.
 - `github.com/klauspost/compress` v1.20.2 (was v1.20.1), for GO-2026-6865, a panic on two-block
   frames. The call path comes in through the test containers, not the service binary, but the CI
   scan fails on it either way.
